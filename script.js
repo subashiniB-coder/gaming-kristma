@@ -662,7 +662,7 @@ function showMessage(message) {
 /* =================================
    CHRISTMAS QUEST AUDIO
 ================================= */
-const backgroundMusic = new Audio("./background.mp3");
+const backgroundMusic = document.getElementById("bgMusic") || new Audio("./background.mp3");
 const giftSound = new Audio("./collect.mp3");
 const collisionSound = new Audio("./collision.mp3");
 const victorySound = new Audio("./victory.mp3");
@@ -695,8 +695,19 @@ function startBackgroundMusic() {
     if (btn) btn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
 })();
 
-// Start music on first user interaction (browser autoplay policy)
-document.addEventListener("click", function startOnInteraction() {
-    startBackgroundMusic();
-    document.removeEventListener("click", startOnInteraction);
-}, { once: true });
+// Autoplay workaround: start muted (browsers allow this), then unmute instantly
+(function autoplayMusic() {
+    if (!soundEnabled) return;
+
+    backgroundMusic.muted = true;
+    backgroundMusic.play().then(() => {
+        backgroundMusic.muted = false;
+    }).catch(() => {
+        // Fallback: unmute and play on first interaction
+        document.addEventListener("click", function retry() {
+            backgroundMusic.muted = false;
+            startBackgroundMusic();
+            document.removeEventListener("click", retry);
+        });
+    });
+})();

@@ -720,6 +720,11 @@ footer h3 {
     animation: scoreFloat 0.9s ease forwards;
 }
 
+@keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+
 @keyframes scoreFloat {
     0% {
         opacity: 0;
