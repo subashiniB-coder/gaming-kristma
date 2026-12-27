@@ -1,182 +1,447 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#07152e">
+    <meta name="description" content="Christmas Quest - Save the Christmas Magic. A complete browser Christmas adventure game with three levels, puzzles, a boss battle and achievements.">
     <title>Christmas Quest | Save the Christmas Magic</title>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game.css">
 </head>
 
 <body>
+    <noscript>
+        <p style="color:#fff;padding:20px;text-align:center;">Christmas Quest needs JavaScript. Please enable JavaScript in your browser.</p>
+    </noscript>
 
-    <!-- NAVIGATION -->
-    <nav class="navbar">
+    <div id="app">
 
-        <div class="logo">
-            🎄 CHRISTMAS QUEST
-        </div>
-
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#story">Story</a>
-            <a href="#levels">Levels</a>
-        </div>
-
-        <button class="sound-btn" id="soundBtn">
-            🔊 Sound
-        </button>
-        
-
-    </nav>
-
-
-    <!-- HERO SECTION -->
-    <main class="hero" id="home">
-
-        <div class="hero-content">
-
-            <p class="tagline">
-                ✨ THE MAGIC OF CHRISTMAS IS IN YOUR HANDS
-            </p>
-
-            <h1>
-                Save The
-                <span>Christmas Magic!</span>
-            </h1>
-
-            <p class="description">
-                A mysterious darkness has stolen the magic
-                of Christmas. Enter the winter wonderland,
-                rescue lost gifts, solve magical puzzles and
-                restore the Christmas spirit!
-            </p>
-
-            <div class="hero-buttons">
-
-                <!-- PLAY NOW -->
-                <button class="play-btn"
-                    onclick="window.location.href='game.html'">
-                    🎮 PLAY NOW →
-                </button>
-
-                <button class="explore-btn" onclick="showStory()">
-                    EXPLORE STORY
-                </button>
-
+        <!-- =====================================
+             START SCREEN
+        ====================================== -->
+        <section id="screen-menu" class="screen menu-screen">
+            <div class="sky-decor" aria-hidden="true">
+                <div class="aurora"></div>
+                <div class="sky-stars"></div>
+                <div class="moon"></div>
+                <div class="santa-sleigh">🎅🛷</div>
+                <div id="snowLayer" class="snow-layer"></div>
+                <div class="village">
+                    <div class="village-hills"></div>
+                    <div class="village-ground"></div>
+                    <div class="house h1"><span class="roof"></span><i class="win"></i><i class="win"></i></div>
+                    <div class="house h2"><span class="roof"></span><i class="win"></i><i class="win"></i></div>
+                    <div class="house h4"><span class="roof"></span><i class="win"></i><i class="win"></i></div>
+                    <div class="house h3"><span class="roof"></span><i class="win"></i><i class="win"></i></div>
+                    <div class="tree-wrap">
+                        <span class="tree-glow"></span>
+                        <span class="tree-emoji">🎄</span>
+                        <span class="tree-star">⭐</span>
+                    </div>
+                    <div class="village-snowman">⛄</div>
+                    <div class="village-gift g1">🎁</div>
+                    <div class="village-gift g2">🎁</div>
+                    <div class="village-gift g3">🎁</div>
+                </div>
             </div>
 
-            <div class="stats">
+            <header class="top-bar">
+                <div class="brand">🎄 CHRISTMAS QUEST</div>
+                <div class="top-audio">
+                    <button type="button" class="icon-btn js-music-toggle" aria-label="Toggle music" title="Music">🎵</button>
+                    <button type="button" class="icon-btn js-sfx-toggle" aria-label="Toggle sound effects" title="Sound">🔊</button>
+                </div>
+            </header>
 
-                <div>
-                    <h2>03</h2>
-                    <p>Adventure Levels</p>
+            <div class="menu-content">
+                <div class="menu-hero-text">
+                    <p class="tagline">✨ THE MAGIC OF CHRISTMAS IS IN YOUR HANDS ✨</p>
+                    <h1 class="game-title">CHRISTMAS QUEST</h1>
+                    <h2 class="game-subtitle">SAVE THE CHRISTMAS MAGIC</h2>
+                    <p class="menu-desc">
+                        A mysterious darkness has stolen the magical Christmas Star. Become the Christmas Hero, rescue the lost gifts, solve the frozen ice puzzles, defeat the Shadow Monster and bring the light back to the winter village!
+                    </p>
+                    <div class="feature-chips">
+                        <span>🎮 3 Levels</span>
+                        <span>🧩 3 Ice Puzzles</span>
+                        <span>👹 Boss Battle</span>
+                        <span>🏆 Local Leaderboard</span>
+                        <span>🎖️ 8 Achievements</span>
+                    </div>
+                    <div id="menuBest" class="menu-best hidden"></div>
                 </div>
 
-                <div>
-                    <h2>12</h2>
-                    <p>Magic Rewards</p>
+                <nav class="menu-panel" aria-label="Main menu">
+                    <button type="button" class="menu-btn primary" id="btnPlay"><span>🎮</span> PLAY GAME</button>
+                    <button type="button" class="menu-btn secondary hidden" id="btnContinue"><span>▶️</span> CONTINUE GAME</button>
+                    <button type="button" class="menu-btn" id="btnHowTo"><span>📖</span> HOW TO PLAY</button>
+                    <button type="button" class="menu-btn" id="btnStory"><span>📜</span> STORY MODE</button>
+                    <button type="button" class="menu-btn" id="btnLeaderboard"><span>🏆</span> LEADERBOARD</button>
+                    <button type="button" class="menu-btn" id="btnAchievements"><span>🎖️</span> ACHIEVEMENTS</button>
+                    <button type="button" class="menu-btn" id="btnSettings"><span>⚙️</span> SETTINGS</button>
+                    <button type="button" class="menu-btn" id="btnAbout"><span>ℹ️</span> ABOUT</button>
+                </nav>
+            </div>
+
+            <footer class="menu-footer">Created by SUBASHINI B · Let's Save the Christmas Magic! 🎄🎁</footer>
+        </section>
+
+        <!-- =====================================
+             CHARACTER SELECTION
+        ====================================== -->
+        <section id="screen-charselect" class="screen sub-screen hidden">
+            <div class="sub-container">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnCharBack">← BACK TO MENU</button>
                 </div>
+                <p class="section-label">STEP 1 OF 2</p>
+                <h2 class="sub-title">Choose Your Christmas Hero</h2>
+                <p class="sub-desc">Enter your name for the local leaderboard and pick the hero you want to play as.</p>
 
-                <div>
-                    <h2>01</h2>
-                    <p>Christmas Mission</p>
+                <div class="name-box">
+                    <label for="charName">Hero name</label>
+                    <input id="charName" type="text" maxlength="16" placeholder="Type your name..." autocomplete="off" spellcheck="false">
                 </div>
+                <p class="form-error" id="charError" role="alert"></p>
 
+                <div class="char-grid" id="charGrid"></div>
+
+                <div class="center-actions">
+                    <button type="button" class="play-btn big" id="btnCharStart">🎄 START ADVENTURE →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             LEVEL SELECT
+        ====================================== -->
+        <section id="screen-levels" class="screen sub-screen hidden">
+            <div class="sub-container wide">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnLevelsBack">← MAIN MENU</button>
+                </div>
+                <p class="section-label">CHOOSE YOUR MISSION</p>
+                <h2 class="sub-title">The Christmas Quest Map</h2>
+                <div class="level-hero" id="levelHero"></div>
+                <div class="level-cards" id="levelCards"></div>
+                <p class="sub-note">🔒 Levels unlock in order. Level 2 needs 8 gifts in Level 1. Level 3 needs all 3 keys in Level 2.</p>
+            </div>
+        </section>
+
+        <!-- =====================================
+             HOW TO PLAY
+        ====================================== -->
+        <section id="screen-howto" class="screen sub-screen hidden">
+            <div class="sub-container">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnHowToBack">← BACK TO MENU</button>
+                </div>
+                <p class="section-label">GAME GUIDE</p>
+                <h2 class="sub-title">How To Play</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">🖥️</div>
+                        <h3>Desktop Controls</h3>
+                        <p id="howtoKeys"></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">📱</div>
+                        <h3>Mobile Controls</h3>
+                        <p id="howtoTouch"></p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🎁</div>
+                        <h3>Level 1 - The Lost Gift Adventure</h3>
+                        <p>Move through the snowy village. Collect gifts (+100), coins (+50) and magical stars (+200). Jump on snow monsters to defeat them (+150). Avoid icy spikes. Collect at least 8 gifts, then touch the glowing Christmas tree to finish.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🧊</div>
+                        <h3>Level 2 - The Frozen Ice Puzzle</h3>
+                        <p>Solve Symbol Match, Crystal Order and the Frozen Maze. Each solved puzzle gives a magical key (+300). Find all 3 keys to open the castle door. Watch your limited moves, mistakes and lives!</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">👹</div>
+                        <h3>Level 3 - Save Santa</h3>
+                        <p>Stand under the matching bin and press SORT to pack 6 gifts on the conveyor. Then battle the Shadow Monster: collect glowing orbs for energy, collect stars, jump over shadow bolts and bats, and cast magic stars at the monster.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">🏆</div>
+                        <h3>Scoring &amp; Stars</h3>
+                        <p>Gift +100 · Star +200 · Coin +50 · Puzzle +300 · Enemy +150 · Level +500 · No life lost +250 · Beat the timer +200. Finish fast and without losing a life to earn 3 stars.</p>
+                    </div>
+                </div>
+                <div class="info-card tips-card">
+                    <h3>💡 Hero Tips</h3>
+                    <ul id="howtoTips"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             LEADERBOARD
+        ====================================== -->
+        <section id="screen-leaderboard" class="screen sub-screen hidden">
+            <div class="sub-container wide">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnLeaderboardBack">← BACK TO MENU</button>
+                </div>
+                <p class="section-label">HALL OF FAME</p>
+                <h2 class="sub-title">🏆 Local Leaderboard</h2>
+                <p class="sub-desc">Scores are saved in this browser only. They are not shared online.</p>
+                <div class="panel-card" id="leaderboardBody"></div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             ACHIEVEMENTS
+        ====================================== -->
+        <section id="screen-achievements" class="screen sub-screen hidden">
+            <div class="sub-container">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnAchievementsBack">← BACK TO MENU</button>
+                </div>
+                <p class="section-label">TROPHY CABINET</p>
+                <h2 class="sub-title">🎖️ Christmas Achievements</h2>
+                <p class="sub-desc" id="achCount">0 / 8 unlocked</p>
+                <div class="ach-grid" id="achievementsGrid"></div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             SETTINGS
+        ====================================== -->
+        <section id="screen-settings" class="screen sub-screen hidden">
+            <div class="sub-container">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnSettingsBack">← BACK TO MENU</button>
+                </div>
+                <p class="section-label">SETTINGS</p>
+                <h2 class="sub-title">⚙️ Game Settings</h2>
+                <div class="panel-card settings-card">
+                    <div class="setting-row">
+                        <div>
+                            <label for="setMusicVol">🎵 Music Volume</label>
+                            <small>Background Christmas music</small>
+                        </div>
+                        <div class="slider-wrap">
+                            <input type="range" id="setMusicVol" min="0" max="100" step="1" value="60">
+                            <span id="setMusicVolVal">60%</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setSfxVol">🔊 Sound Effects Volume</label>
+                            <small>Gifts, jumps, puzzles and battle sounds</small>
+                        </div>
+                        <div class="slider-wrap">
+                            <input type="range" id="setSfxVol" min="0" max="100" step="1" value="80">
+                            <span id="setSfxVolVal">80%</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setMusicOn">🎵 Music On</label>
+                            <small>Turn background music on or off</small>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="setMusicOn" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setSfxOn">🔊 Sound Effects On</label>
+                            <small>Turn sound effects on or off</small>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="setSfxOn" checked><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setFullscreen">⛶ Fullscreen Mode</label>
+                            <small>Play with the full screen</small>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="setFullscreen"><span class="slider"></span></label>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label for="setDifficulty">🎯 Difficulty</label>
+                            <small>Easy gives more time and weaker enemies. Hard gives less time and a stronger boss.</small>
+                        </div>
+                        <select id="setDifficulty" class="select-input">
+                            <option value="easy">Easy</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="setting-row">
+                        <div>
+                            <label>🗑️ Reset Game Progress</label>
+                            <small>Delete levels, scores, ratings, achievements and the local leaderboard</small>
+                        </div>
+                        <button type="button" class="danger-btn" id="btnResetProgress">RESET</button>
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3>⌨️ Keyboard Controls</h3>
+                    <p>Arrow keys or W A S D: move. Space or ↑: jump. F or Enter: cast a magic star in Level 3. P or Esc: pause. In Level 2, use arrow keys to slide on the ice and click cards and crystals with the mouse.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             ABOUT
+        ====================================== -->
+        <section id="screen-about" class="screen sub-screen hidden">
+            <div class="sub-container">
+                <div class="sub-top">
+                    <button type="button" class="explore-btn dark" id="btnAboutBack">← BACK TO MENU</button>
+                </div>
+                <p class="section-label">ABOUT THE GAME</p>
+                <h2 class="sub-title">🎄 Christmas Quest</h2>
+                <div class="panel-card about-card">
+                    <p><b>Christmas Quest - Save the Christmas Magic</b> is a complete browser Christmas adventure game. A mysterious darkness has stolen the Christmas Star. Become the Christmas Hero, travel through three magical places, complete challenges and bring the light back to the village.</p>
+                    <h3>✨ What is inside</h3>
+                    <ul>
+                        <li>Three complete levels: a snowy village action level, a frozen ice puzzle castle and a workshop + boss battle finale.</li>
+                        <li>Six playable Christmas characters and a saved Hero name.</li>
+                        <li>Scoring, three-star level ratings, eight achievements and a local leaderboard.</li>
+                        <li>Original music and sound effects made with the Web Audio API. No audio files are required.</li>
+                        <li>Progress and settings saved safely in your browser (localStorage). It works offline after the first load.</li>
+                    </ul>
+                    <h3>🛠️ Technology</h3>
+                    <p>HTML5, CSS3, JavaScript and the Canvas 2D API. No backend or build step. It runs as a static site on GitHub Pages.</p>
+                    <h3>👩‍💻 Developer</h3>
+                    <p><b>SUBASHINI B</b><br>Information Technology Student<br>Sri Krishna College of Engineering and Technology (SKCET)</p>
+                    <p class="muted">Leaderboard note: all scores are local to this browser. There is no online server in this version.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================
+             GAME SCREEN
+        ====================================== -->
+        <section id="screen-game" class="screen game-screen hidden">
+            <div id="hud">
+                <div class="hud-avatar-wrap"><span id="hudAvatar">🎅</span></div>
+                <div class="hud-level">
+                    <b id="hudLevelLabel">Level 1</b>
+                    <small id="hudLevelName">The Lost Gift Adventure</small>
+                </div>
+                <div class="hud-chip">⭐ <span class="chip-label">Score</span> <b id="hudScore">0</b></div>
+                <div class="hud-chip">❤️ <span class="chip-label">Lives</span> <b id="hudLives">❤️❤️❤️</b></div>
+                <div class="hud-chip">⏱️ <span class="chip-label">Time</span> <b id="hudTimer">100</b></div>
+                <div class="hud-chip"><span id="hudGiftsIcon">🎁</span> <span class="chip-label" id="hudGiftsLabel">Gifts</span> <b id="hudGifts">0/10</b></div>
+                <div class="hud-chip">⭐ <span class="chip-label">Stars</span> <b id="hudStars">0/3</b></div>
+                <div class="hud-chip energy-chip hidden" id="hudEnergyChip">⚡ <span class="chip-label">Energy</span> <b id="hudEnergy">0/5</b></div>
+                <div class="hud-progress" aria-label="Level progress"><div id="hudProgressFill"></div></div>
+                <div class="hud-buttons">
+                    <button type="button" class="icon-btn js-sfx-toggle" id="hudSoundBtn" aria-label="Toggle sound effects">🔊</button>
+                    <button type="button" class="icon-btn js-music-toggle" id="hudMusicBtn" aria-label="Toggle music">🎵</button>
+                    <button type="button" class="icon-btn pause-btn" id="hudPauseBtn" aria-label="Pause game">⏸</button>
+                </div>
             </div>
 
-        </div>
-
-
-        <!-- CHRISTMAS ART -->
-        <div class="hero-art">
-
-            <div class="snow snow-one">❄</div>
-            <div class="snow snow-two">❄</div>
-            <div class="snow snow-three">✦</div>
-
-            <div class="christmas-circle">
-
-                <div class="tree">🎄</div>
-
-                <div class="gift gift-one">🎁</div>
-                <div class="gift gift-two">🎁</div>
-
-                <div class="santa">🎅</div>
-
+            <div class="stage" id="stage">
+                <canvas id="gameCanvas" width="960" height="540" aria-label="Game area"></canvas>
+                <div id="puzzleStage" class="puzzle-stage hidden"></div>
+                <div id="mobileControls" class="mobile-controls"></div>
             </div>
+        </section>
 
-            <div class="art-label">
-                MERRY CHRISTMAS
+        <!-- =====================================
+             VICTORY SCREEN
+        ====================================== -->
+        <section id="screen-victory" class="screen victory-screen hidden">
+            <canvas id="fireworksCanvas" width="1280" height="720" aria-hidden="true"></canvas>
+            <div class="victory-lights" aria-hidden="true"></div>
+            <div class="victory-content">
+                <p class="victory-kicker">🎄 CHRISTMAS QUEST COMPLETE 🎄</p>
+                <div class="victory-star">⭐</div>
+                <h1 class="victory-title">MERRY CHRISTMAS!<span>YOU SAVED THE CHRISTMAS MAGIC!</span></h1>
+                <p class="victory-hero" id="victoryHero"></p>
+                <div class="victory-stats">
+                    <div><span>Final Score</span><b id="victoryScore">0</b></div>
+                    <div><span>Adventure Time</span><b id="victoryTime">0:00</b></div>
+                    <div><span>Best Score</span><b id="victoryBest">0</b></div>
+                </div>
+                <div class="victory-grid">
+                    <div class="victory-panel">
+                        <h3>⭐ Three-Star Level Ratings</h3>
+                        <div id="victoryRatings"></div>
+                    </div>
+                    <div class="victory-panel">
+                        <h3>🎖️ Achievement Summary</h3>
+                        <div id="victoryAchievements"></div>
+                    </div>
+                </div>
+                <div class="result-actions center">
+                    <button type="button" class="play-btn big" id="btnPlayAgain">🎮 PLAY AGAIN</button>
+                    <button type="button" class="explore-btn light" id="btnVictoryMenu">🏠 RETURN TO MAIN MENU</button>
+                </div>
             </div>
+        </section>
 
+        <!-- =====================================
+             OVERLAYS
+        ====================================== -->
+        <div id="overlay-story" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Story">
+            <div class="overlay-card story-card slide-in" id="storyCard">
+                <div class="story-icon" id="storyIcon">🌌</div>
+                <p class="story-count" id="storyCount">PART 1 / 3</p>
+                <h2 id="storyTitle">A Dark Night</h2>
+                <p class="story-text" id="storyText"></p>
+                <div class="story-dots" id="storyDots"></div>
+                <div class="story-actions">
+                    <button type="button" class="explore-btn dark" id="storySkip">SKIP</button>
+                    <button type="button" class="play-btn" id="storyNext">NEXT →</button>
+                </div>
+            </div>
         </div>
 
-    </main>
-
-
-    <!-- STORY SECTION -->
-    <section class="story" id="story">
-
-        <p class="section-label">
-            YOUR MISSION BEGINS
-        </p>
-
-        <h2>
-            A Christmas Without
-            <span>Magic?</span>
-        </h2>
-
-        <p>
-            The magical Christmas star has disappeared.
-            Without its light, the winter village has lost
-            its Christmas spirit. Become the Christmas hero,
-            complete challenges and bring the magic back!
-        </p>
-
-    </section>
-
-
-    <!-- LEVELS SECTION -->
-    <section class="levels" id="levels">
-
-        <p class="section-label">
-            YOUR ADVENTURE
-        </p>
-
-        <h2>Choose Your Mission</h2>
-
-        <div id="gameArea">
-
-            <p>
-                Your Christmas adventure is waiting!
-            </p>
-
+        <div id="overlay-pause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Paused">
+            <div class="overlay-card pause-card">
+                <div class="result-icon">⏸</div>
+                <h2>PAUSED</h2>
+                <p>The snow is waiting. Continue your Christmas adventure when you are ready.</p>
+                <div class="pause-actions">
+                    <button type="button" class="play-btn" id="btnResume">▶ RESUME</button>
+                    <button type="button" class="explore-btn dark" id="btnRestart">↻ RESTART LEVEL</button>
+                    <button type="button" class="explore-btn dark" id="btnPauseMenu">🏠 MAIN MENU</button>
+                </div>
+            </div>
         </div>
 
-    </section>
+        <div id="overlay-complete" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Level complete">
+            <div class="overlay-card complete-card" id="completeCard"></div>
+        </div>
 
+        <div id="overlay-gameover" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game over">
+            <div class="overlay-card complete-card" id="gameoverCard"></div>
+        </div>
 
-    <!-- FOOTER -->
-    <footer>
+        <div id="overlay-confirm" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Confirm">
+            <div class="overlay-card confirm-card">
+                <h2 id="confirmTitle"></h2>
+                <p id="confirmText"></p>
+                <div class="story-actions">
+                    <button type="button" class="explore-btn dark" id="confirmNo">CANCEL</button>
+                    <button type="button" class="play-btn" id="confirmYes">YES, CONTINUE</button>
+                </div>
+            </div>
+        </div>
 
-        <h3>🎄 CHRISTMAS QUEST</h3>
+        <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    </div>
 
-        <p>
-            Bringing Christmas Magic Through Gaming.
-        </p>
-
-        <p>
-            Created by SUBASHINI B
-        </p>
-
-    </footer>
-
-
-    <audio id="bgMusic" src="./background.mp3" loop autoplay muted style="display:none"></audio>
-    <script src="script.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/level1.js"></script>
+    <script src="js/level2.js"></script>
+    <script src="js/level3.js"></script>
+    <script src="js/app.js"></script>
 </body>
+
 </html>

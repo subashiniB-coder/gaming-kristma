@@ -1,279 +1,87 @@
-# 🎄 Christmas Quest – An Interactive Christmas Adventure Game
+# 🎄 Christmas Quest – Save the Christmas Magic
 
-<p align="center">
-  <b>✨ Restore the Magic of Christmas! ✨</b>
-</p>
+A complete, polished browser Christmas adventure game built with HTML, CSS and JavaScript (Canvas 2D). It runs as a static site on GitHub Pages with no backend and no build step.
 
-## 📌 Project Overview
+**Play here:** https://subashinib-coder.github.io/gaming-kristma/
 
-**Christmas Quest** is an interactive, Christmas-themed adventure game developed using HTML, CSS, and JavaScript.
+## Story
 
-The game takes players on an exciting Christmas journey where they must complete different missions, collect gifts, overcome challenges, and restore the lost magic of Christmas.
+A mysterious darkness has stolen the magical Christmas Star. Santa cannot deliver presents, the village has gone dark and snow monsters roam the streets. You are the Christmas Hero. Travel through three Christmas places, complete challenges, collect magical stars, rescue presents and restore the Christmas Star.
 
-With a festive user interface, multiple game levels, countdown timers, sound effects, background music, and progress tracking, Christmas Quest provides an engaging and enjoyable gaming experience.
+## Features
 
-The main objective of this project is to combine creativity, interactive gameplay, and front-end web development concepts into one fun-filled Christmas adventure.
+- **Start screen**: animated snowy night, Christmas village, glowing tree with lights, moon, falling snowflakes, Santa flying across the sky, glowing title and festive music.
+- **Character selection**: Santa Claus, Christmas Elf, Snowman, Reindeer, Christmas Girl and Christmas Boy. Enter a Hero name for the local leaderboard.
+- **Level 1 – The Lost Gift Adventure**: snowy village action platformer. Move, jump, collect 10 gifts, coins and 3 magical stars, avoid spikes, stomp snow monsters, and reach the glowing Christmas tree with at least 8 gifts. Timer, 3 lives, mobile buttons.
+- **Level 2 – The Frozen Ice Puzzle**: three working puzzles:
+  1. **Symbol Match** – memory card matching with limited moves and hints.
+  2. **Crystal Order** – repeat the flashing crystal sequence for 3 rounds. Limited mistakes and replays.
+  3. **Frozen Maze** – ice-slide maze with random mirroring, stars, hints and limited slides.
+  Each solved puzzle gives a magical key. Collect 3 keys to open the castle door.
+- **Level 3 – Save Santa and Restore Christmas**:
+  1. **Workshop gift sorting** – pack gifts into the correct bins on a moving conveyor.
+  2. **Shadow Monster boss battle** – collect energy orbs, collect stars, jump over shadow bolts and bats, and cast magic stars at the boss. The boss gets faster and stronger as its health drops.
+- **HUD**: character, level, score, lives, countdown timer, gifts/keys, stars, progress bar, energy, pause, sound and music buttons.
+- **Scoring**: gift +100, star +200, coin +50, puzzle +300, enemy +150, level +500, no life lost +250, beat the timer +200. Three-star rating per level. Scores cannot be counted twice.
+- **Achievements (8)**: First Gift, Gift Collector, Star Hunter, Puzzle Master, Speed Runner, Santa's Hero, Christmas Legend, Perfect Christmas. Toast notifications with animation.
+- **Local leaderboard**: name, character, total score, levels completed, time and rank. Stored in localStorage. Clearly marked as local only (not global).
+- **Audio**: original synthesized Christmas music and sound effects using the Web Audio API. Separate music/SFX volume and mute toggles are saved. Audio starts only after the first tap or key press. Boss music changes for the final battle.
+- **Settings**: music volume, sound volume, music on/off, sound on/off, fullscreen, difficulty (Easy/Normal/Hard), reset progress with confirmation, keyboard instructions.
+- **Save system**: Hero name, character, unlocked level, completed levels, ratings, best scores, achievements, settings, run time and leaderboard are saved in localStorage. Corrupted saves are handled safely, and progress from the old game version is migrated.
+- **Screens**: pause, level complete, game over, victory with fireworks, village lights, final score, star ratings and achievement summary.
+- **Responsive**: works on desktop, laptop, tablet and mobile with on-screen touch controls and no horizontal scrolling.
+- **Story mode**: animated story slides before the adventure and between levels.
 
----
+## Controls
 
-## 🎯 Project Objectives
+| Action | Desktop | Mobile |
+|---|---|---|
+| Move | Arrow keys or W A S D | ◀ ▶ buttons |
+| Jump | Space, ↑ or W | JUMP button |
+| Cast magic star (Level 3) | F or Enter | ATTACK button |
+| Pack gift (Level 3) | Space (SORT) | SORT button |
+| Slide on ice (Level 2 maze) | Arrow keys or W A S D | D-pad |
+| Pause / resume | P or Esc | ⏸ button |
+| Memory cards / crystals | Mouse click | Tap |
 
-- To develop an interactive browser-based adventure game.
-- To create an attractive and user-friendly Christmas-themed interface.
-- To implement multiple levels with different challenges.
-- To improve JavaScript programming and logical thinking skills.
-- To provide an engaging gaming experience through sound effects and background music.
-- To implement progress tracking using browser Local Storage.
-- To make the game accessible through a web browser without requiring additional software.
-
----
-
-## ✨ Key Features
-
-### 🎮 1. Interactive Gameplay
-Players can interact with different game elements and participate in exciting Christmas missions.
-
-### 🎁 2. Multiple Game Levels
-The game includes multiple levels that challenge players as they progress through the adventure.
-
-### ⏳ 3. Countdown Timer
-Each level includes a countdown timer that creates excitement and encourages players to complete missions within the available time.
-
-### 🏆 4. Score Tracking
-Players can earn scores based on their gameplay performance and achievements.
-
-### 🎅 5. Gift Collection System
-Players collect Christmas gifts during gameplay to progress towards restoring Christmas magic.
-
-### 🔓 6. Level Unlocking System
-New levels become accessible as players successfully complete previous levels.
-
-### 💾 7. Progress Tracking
-Browser Local Storage is used to save unlocked-level progress, allowing players to continue their adventure.
-
-### 🎵 8. Background Music
-Continuous Christmas-themed background music enhances the gaming atmosphere throughout the adventure.
-
-### 🔊 9. Sound Effects
-Interactive sound effects provide audio feedback for important game actions such as collecting gifts, clicking buttons, and winning the game.
-
-### 🎄 10. Victory Screen
-After successfully completing all missions, players are welcomed with a special victory screen celebrating the restoration of Christmas magic.
-
----
-
-## 🕹️ How to Play
-
-1. Open the Christmas Quest game.
-2. Click the **Play Now** button to begin.
-3. Navigate to the mission selection screen.
-4. Choose an available mission.
-5. Complete the challenges within the given time.
-6. Collect gifts and earn points.
-7. Unlock the next level by completing the current mission.
-8. Continue playing until all missions are completed.
-9. Restore the magic of Christmas and reach the final victory screen!
-
----
-
-## 🔄 Game Workflow
+## Project Structure
 
 ```text
-        START
-          |
-          v
-    Welcome Screen
-          |
-          v
-       Play Now
-          |
-          v
-    Mission Selection
-          |
-          v
-      Choose Level
-          |
-          v
-     Start Gameplay
-          |
-          v
-   Complete Challenges
-          |
-          v
-    Collect Gifts
-          |
-          v
-   Check Game Status
-          |
-     +----+----+
-     |         |
-  Success    Time Up
-     |         |
-     v         v
- Unlock     Retry / Next
- Next Level  Action
-     |
-     v
- All Levels Completed?
-     |
-     v
-   Victory Screen
-     |
-     v
-       END
+index.html          Main game (all screens)
+game.html           Old URL, redirects to index.html
+style.css           Base, start screen, sub screens, responsive menu styles
+game.css            HUD, Level 2 puzzles, overlays, toasts, victory screen
+js/
+  data.js           Characters, levels, difficulty, scoring, achievements, story
+  audio.js          Web Audio music + sound effects (no external files needed)
+  save.js           Safe localStorage save system
+  level1.js         Level 1 canvas platformer
+  level2.js         Level 2 ice puzzles (DOM)
+  level3.js         Level 3 workshop + boss battle (canvas)
+  app.js            Screens, scoring, achievements, leaderboard, settings
+background.mp3, collect.mp3, collision.mp3, victory.mp3   Original assets (kept)
 ```
 
----
+## Run Locally
 
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|---|---|
-| HTML5 | Structures the game interface and content. |
-| CSS3 | Designs the Christmas-themed layout, animations, and visual effects. |
-| JavaScript | Implements gameplay logic, interactions, timers, and scoring. |
-| DOM Manipulation | Dynamically updates game screens and elements. |
-| Local Storage | Saves player progress and unlocked levels. |
-| HTML Audio API | Plays background music and game sound effects. |
-
----
-
-## 📂 Project Structure
-
-```text
-Christmas-Quest/
-│
-├── index.html
-│   └── Main webpage and game interface
-│
-├── style.css
-│   └── Styling, animations, and responsive design
-│
-├── script.js
-│   └── Game logic and interactive functionality
-│
-├── README.md
-│   └── Project documentation
-│
-└── sounds/
-    ├── background.mp3
-    ├── collect.mp3
-    ├── win.mp3
-    └── click.mp3
-```
-
----
-
-## ⚙️ Installation and Setup
-
-### Prerequisites
-
-- Visual Studio Code
-- A modern web browser (Google Chrome, Microsoft Edge, etc.)
-- Live Server extension for Visual Studio Code
-
-### Steps to Run the Project
-
-**Step 1:** Clone the repository.
+Just open `index.html` in a modern browser, or run a local server:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+python -m http.server 8000
 ```
 
-**Step 2:** Navigate to the project folder.
+Then open http://127.0.0.1:8000/ in your browser.
 
-```bash
-cd Christmas-Quest
-```
+## Deploy on GitHub Pages
 
-**Step 3:** Open the project in Visual Studio Code.
+1. Commit the files and push them to the `main` branch of the repository.
+2. In GitHub, open **Settings → Pages**.
+3. Set **Source** to *Deploy from a branch*, branch `main`, folder `/ (root)`.
+4. Save. The game is served at `https://subashinib-coder.github.io/gaming-kristma/`.
+5. All asset paths are relative, so the game works from the repository sub-path. No workflow or build step is needed.
 
-```bash
-code .
-```
+## Developer
 
-**Step 4:** Install the Live Server extension if it is not already installed.
-
-**Step 5:** Open `index.html` and click **Go Live**.
-
-**Step 6:** The game will open in your default browser.
-
----
-
-## 💡 Concepts Implemented
-
-This project demonstrates practical implementation of several front-end development concepts:
-
-- HTML page structuring.
-- CSS styling and animations.
-- JavaScript functions and event handling.
-- Conditional statements and loops.
-- DOM manipulation.
-- Arrays and variables.
-- Countdown timer implementation.
-- Browser Local Storage.
-- Audio playback and sound management.
-- Dynamic screen rendering.
-- Game state management.
-
----
-
-## 🌟 What Makes Christmas Quest Special?
-
-Christmas Quest combines a festive Christmas atmosphere with interactive game mechanics.
-
-Instead of simply displaying a static Christmas webpage, it allows players to participate in an adventure through missions, challenges, gift collection, and level progression.
-
-The combination of visual design, gameplay logic, sound effects, and progress tracking creates a more immersive browser-based gaming experience.
-
----
-
-## 🔮 Future Enhancements
-
-Potential improvements for future versions include:
-
-- Online multiplayer gameplay.
-- Global leaderboard with player rankings.
-- Additional Christmas missions and challenges.
-- Player profiles and achievement badges.
-- Mobile-friendly gameplay improvements.
-- Additional difficulty modes.
-- More interactive Christmas animations.
-
----
-
-## 🎓 Learning Outcomes
-
-Through this project, I gained practical experience in:
-
-- Building interactive web applications.
-- Understanding JavaScript game logic.
-- Designing user-friendly interfaces.
-- Implementing browser-based storage.
-- Managing game timers and states.
-- Integrating audio into web applications.
-- Organizing project files and maintaining documentation.
-
----
-
-## 👩‍💻 Developer
-
-**SUBASHINI B**
-
-Information Technology Student
-
+**SUBASHINI B**  
+Information Technology Student  
 Sri Krishna College of Engineering and Technology (SKCET)
-
----
-
-## ❤️ Acknowledgement
-
-Christmas Quest was developed as a creative front-end development project to explore web technologies through an interactive and festive gaming experience.
-
-**Let's Play, Collect Gifts, and Restore the Magic of Christmas! 🎄🎁**
-
----
-
-<p align="center">
-  ⭐ If you like this project, consider giving it a star!
-</p>
