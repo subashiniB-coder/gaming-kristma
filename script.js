@@ -504,7 +504,7 @@ function victoryScreen() {
     clearInterval(timer);
       playSound(victorySound);
     backgroundMusic.pause();
-backgroundMusic.currentTime = 0;
+    backgroundMusic.currentTime = 0;
 
     gameArea.innerHTML = `
 
@@ -628,6 +628,7 @@ if (soundButton) {
     soundButton.addEventListener("click", function() {
 
         soundEnabled = !soundEnabled;
+        sessionStorage.setItem("christmasSoundEnabled", soundEnabled);
 
         if (soundEnabled) {
             this.textContent = "🔊 Sound";
@@ -661,10 +662,10 @@ function showMessage(message) {
 /* =================================
    CHRISTMAS QUEST AUDIO
 ================================= */
-const backgroundMusic = new Audio("./assets/background.mp3");
-const giftSound = new Audio("./assets/collect.mp3");
-const collisionSound = new Audio("./assets/collision.mp3");
-const victorySound = new Audio("./assets/victory.mp3");
+const backgroundMusic = new Audio("./background.mp3");
+const giftSound = new Audio("./collect.mp3");
+const collisionSound = new Audio("./collision.mp3");
+const victorySound = new Audio("./victory.mp3");
 
 backgroundMusic.loop = true;
 backgroundMusic.volume = 0.25;
@@ -673,17 +674,29 @@ giftSound.volume = 0.8;
 collisionSound.volume = 0.7;
 victorySound.volume = 0.8;
 
-let soundEnabled = true;
+// Persist mute state across pages
+let soundEnabled = sessionStorage.getItem("christmasSoundEnabled") !== "false";
 
 function playSound(audio) {
     if (!soundEnabled) return;
-
     audio.currentTime = 0;
     audio.play().catch(() => {});
 }
 
 function startBackgroundMusic() {
-    if (soundEnabled) {
+    if (soundEnabled && backgroundMusic.paused) {
         backgroundMusic.play().catch(() => {});
     }
 }
+
+// Sync sound button UI on load
+(function syncSoundBtn() {
+    const btn = document.getElementById("soundBtn");
+    if (btn) btn.textContent = soundEnabled ? "🔊 Sound" : "🔇 Muted";
+})();
+
+// Start music on first user interaction (browser autoplay policy)
+document.addEventListener("click", function startOnInteraction() {
+    startBackgroundMusic();
+    document.removeEventListener("click", startOnInteraction);
+}, { once: true });
